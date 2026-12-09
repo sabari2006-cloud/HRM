@@ -1,0 +1,1 @@
+import 'dotenv/config';import bcrypt from 'bcryptjs';import{db}from'./db.js';for(const u of [['HR Administrator','hr@demo.com','Hr@12345','HR'],['Chairman','chairman@demo.com','Chair@12345','CHAIRMAN']])db.prepare('INSERT OR IGNORE INTO users(name,email,password,role) VALUES(?,?,?,?)').run(u[0],u[1],await bcrypt.hash(u[2],10),u[3]);console.log('Demo users seeded');
